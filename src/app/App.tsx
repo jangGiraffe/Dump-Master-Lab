@@ -15,6 +15,7 @@ import { examService, UserExamConfig } from '@/shared/api/examService';
 import { APP_CONFIG } from '@/shared/config';
 import { Loader2, AlertCircle, Bot } from 'lucide-react';
 import { cacheService } from '@/shared/api/cacheService';
+import { MigrationNoticeModal } from '@/shared/ui/MigrationNoticeModal';
 // Import crypto-js for decryption
 import CryptoJS from 'crypto-js';
 
@@ -520,6 +521,9 @@ const App: React.FC = () => {
       ? 'h-[100dvh] overflow-hidden flex flex-col'
       : 'min-h-screen flex flex-col'
       }`}>
+      {/* Global Migration Notice Modal (blocks old service usage) */}
+      <MigrationNoticeModal />
+
       <main className={`flex-grow flex flex-col w-full ${stage === AppStage.QUIZ || stage === AppStage.STUDY ? 'overflow-hidden' : ''}`}>
         {stage === AppStage.LOGIN && <Login onLogin={handleLogin} />}
 
